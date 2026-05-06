@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-gold-light: #f5ede6;
+  --color-gold: #c9956e;
+  --color-gold-deep: #9a5c3a;
+  --color-brand-dark: #1c1208;
+  --color-brand-ivory: #faf7f4;
+  --color-brand-nude: #f5ede6;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-ivory text-brand-dark font-sans font-light overflow-x-hidden;
+    cursor: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block px-10 py-4 bg-brand-dark text-brand-ivory text-[12px] tracking-[0.2em] uppercase no-underline transition-all duration-300 hover:bg-gold-deep hover:-translate-y-0.5;
+  }
+  
+  .btn-ghost {
+    @apply text-[12px] tracking-[0.15em] uppercase text-brand-dark no-underline border-b border-gold pb-0.5 transition-colors duration-200 hover:text-gold-deep hover:border-gold-deep;
+  }
+
+  .section-tag {
+    @apply text-[11px] tracking-[0.3em] uppercase text-gold mb-5;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light leading-[1.15] text-brand-dark mb-7;
+  }
+}
+
+.custom-cursor {
+  @apply fixed w-2.5 h-2.5 bg-gold-deep rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out;
+}
+
+.custom-cursor-ring {
+  @apply fixed w-9 h-9 border border-gold-deep rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 opacity-60;
+  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, transform 0.1s ease-out;
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
